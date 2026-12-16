@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Circuit Snapping</title>
+<meta name="robots" content="noindex">
+<script>
+  // ===== The two store links. To turn on iPhone, paste the App Store link between the quotes. =====
+  var GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.rork.circuitsnapping";
+  var APP_STORE   = ""; // empty = iPhone not live yet, so iPhones see the "coming soon" note
+  // ==============================================================================================
+
+  var ua = navigator.userAgent || "";
+  var isApple = /iPhone|iPad|iPod/i.test(ua) ||
+                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); // newer iPads
+  if (isApple && APP_STORE) {
+    location.replace(APP_STORE);
+  } else if (!isApple) {
+    location.replace(GOOGLE_PLAY);
+  }
+</script>
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;box-sizing:border-box}
+  .dot{width:14px;height:14px;border-radius:50%;background:#AA87F2;margin-bottom:24px}
+  h1{font-size:28px;letter-spacing:.04em;margin:0 0 12px;font-weight:700}
+  p{color:#bbb;font-size:17px;line-height:1.5;max-width:340px;margin:0 0 28px}
+  a.btn{display:inline-block;padding:14px 26px;border:1px solid #AA87F2;border-radius:999px;color:#fff;text-decoration:none;font-size:16px;margin:6px}
+  #wait{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="dot"></div>
+  <div id="soon">
+    <h1>CIRCUIT SNAPPING</h1>
+    <p>Coming to iPhone very soon.</p>
+  </div>
+</main>
+<script>
+  // If we're sending them somewhere, show a quiet "opening" line instead of the note.
+  if (!(isApple && !APP_STORE)) {
+    document.getElementById("soon").innerHTML =
+      '<h1>CIRCUIT SNAPPING</h1><p>Opening the store…</p>' +
+      '<a class="btn" href="' + GOOGLE_PLAY + '">Google Play</a>' +
+      (APP_STORE ? '<a class="btn" href="' + APP_STORE + '">App Store</a>' : '');
+  }
+</script>
+</body>
+</html>
